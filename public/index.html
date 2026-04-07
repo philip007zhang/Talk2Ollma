@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Chat App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>Voice Chat</h1>
+        <p>Speak through your microphone and watch text appear in chat.</p>
+      </header>
+
+      <section class="chat-shell" aria-label="Chat history and controls">
+        <div id="chatBox" class="chat-box" aria-live="polite"></div>
+
+        <div class="controls">
+          <button id="startBtn" type="button">Start Listening</button>
+          <button id="stopBtn" type="button" disabled>Stop</button>
+          <button id="stopReadBtn" type="button" class="ghost">Stop Reading</button>
+          <button id="clearBtn" type="button" class="ghost">Clear Chat</button>
+          <select id="microphoneSelect" aria-label="Microphone input">
+            <option value="">Loading microphones...</option>
+          </select>
+          <button id="refreshMicsBtn" type="button" class="ghost">Refresh Mics</button>
+          <select id="languageSelect" aria-label="Recognition language">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="es-ES">Spanish (Spain)</option>
+            <option value="fr-FR">French (France)</option>
+            <option value="de-DE">German (Germany)</option>
+            <option value="hi-IN">Hindi (India)</option>
+          </select>
+          <select id="voiceSelect" aria-label="Text-to-speech voice">
+            <option value="">Loading voices...</option>
+          </select>
+        </div>
+
+        <div class="volume-indicator" aria-live="polite">
+          <span class="volume-label">Input Level</span>
+          <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="volumeBar" class="meter-fill"></div>
+          </div>
+          <span id="volumeValue" class="volume-value">0%</span>
+        </div>
+
+        <p id="statusText" class="status">Status: idle</p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
