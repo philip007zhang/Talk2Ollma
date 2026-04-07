@@ -1,0 +1,9 @@
+# Certificates
+*.pem
+*.key
+*.crt
+*.p12
+
+# Specific files (if needed)
+certs/
+secrets/
